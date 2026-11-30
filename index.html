@@ -711,93 +711,398 @@
       color: var(--muted);
     }
 
-    /* LETTER */
+    /* PERSONAL LETTER — RESPONSIVE ENVELOPE EXPERIENCE */
 
     .letter-section {
-      padding: 100px 0;
+      padding: 112px 20px 125px;
+      perspective: 1400px;
+      position: relative;
+      isolation: isolate;
     }
 
     .letter-wrapper {
-      max-width: 680px;
-      margin: auto;
+      width: min(780px, 100%);
+      margin: 0 auto;
       position: relative;
+      text-align: center;
     }
 
     .letter-top {
       text-align: center;
-      margin-bottom: 35px;
+      margin-bottom: 34px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .letter-section.letter-active .letter-top {
+      animation: letterHeadingIn .9s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+
+    @keyframes letterHeadingIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-top .eyebrow {
+      letter-spacing: 3px;
+      color: var(--gold);
     }
 
     .letter-top h2 {
       font-family: 'Playfair Display', serif;
       font-weight: 400;
-      font-size: clamp(36px, 6vw, 55px);
-      margin-top: 17px;
+      font-size: clamp(34px, 6vw, 52px);
+      margin-top: 15px;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(100%, 700px);
+      min-height: 310px;
+      margin: 0 auto;
+      isolation: isolate;
+      transition: min-height .6s ease;
+    }
+
+    .envelope {
+      position: absolute;
+      z-index: 4;
+      width: min(390px, 84vw);
+      height: 235px;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 22px 28px rgba(0,0,0,.28));
+      transform-style: preserve-3d;
+      transition: opacity .65s ease, transform .9s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #e8c8c3, #c994a4);
+      border: 1px solid rgba(255,255,255,.35);
+    }
+
+    .envelope-paper-shadow {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 12px;
+      height: 205px;
+      border-radius: 5px;
+      background: #fffaf3;
+      box-shadow: 0 4px 15px rgba(55,30,42,.13);
+      transform: translateY(0);
+      transition: transform 1.35s cubic-bezier(.22,.8,.2,1);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 125px;
+      background: linear-gradient(150deg, #f1d8d0, #d8aab0);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0%;
+      transform: rotateX(0deg);
+      backface-visibility: hidden;
+      transition: transform .9s cubic-bezier(.2,.75,.25,1);
+      filter: drop-shadow(0 4px 3px rgba(91,49,64,.12));
+    }
+
+    .envelope-front {
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #e7c3c0 0%, #d7a4ad 100%);
+      clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    .envelope-front::before,
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,.09);
+      clip-path: polygon(0 100%, 50% 53%, 100% 100%);
+    }
+
+    .envelope-front::after {
+      background: rgba(128,69,91,.08);
+      clip-path: polygon(0 0, 50% 53%, 0 100%);
+    }
+
+    .envelope-seal {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%,-50%);
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #f8e0df, #b96f85 75%);
+      color: #fff8f5;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 5px 16px rgba(104,49,70,.25), inset 0 1px 4px rgba(255,255,255,.5);
+      cursor: pointer;
+      animation: sealBreathe 2.5s ease-in-out infinite;
+      transition: transform .35s ease, opacity .35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope-seal:hover,
+    .envelope-seal:focus-visible {
+      transform: translate(-50%,-50%) scale(1.08);
+      outline: 2px solid rgba(255,248,245,.8);
+      outline-offset: 4px;
+    }
+
+    @keyframes sealBreathe {
+      0%, 100% { box-shadow: 0 5px 16px rgba(104,49,70,.25), 0 0 0 0 rgba(248,220,229,0); }
+      50% { box-shadow: 0 5px 18px rgba(104,49,70,.3), 0 0 0 8px rgba(248,220,229,.08); }
+    }
+
+    .envelope-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -42px;
+      color: rgba(248,220,229,.82);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: hintPulse 2.3s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes hintPulse {
+      0%,100% { opacity: .62; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
     }
 
     .letter-paper {
-      position: relative;
-      padding: 55px 52px;
-      background: #f2e5dc;
+      position: absolute;
+      z-index: 2;
+      top: 12px;
+      left: 50%;
+      width: min(100%, 660px);
+      padding: clamp(38px, 6vw, 58px) clamp(25px, 7vw, 64px);
+      text-align: left;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.98), transparent 42%),
+        linear-gradient(145deg, #fffdf9 0%, #fbf2e9 55%, #f5e8df 100%);
       color: #41313b;
-      border-radius: 4px;
-      box-shadow: 0 20px 75px rgba(0,0,0,.3);
-      transform: rotate(-.5deg);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 5px;
+      box-shadow: 0 28px 75px rgba(0,0,0,.28), 0 4px 18px rgba(0,0,0,.1);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 155px) scale(.97);
+      transform-origin: center bottom;
+      pointer-events: none;
+      transition:
+        transform 1.45s cubic-bezier(.18,.82,.22,1),
+        opacity .65s ease,
+        visibility 0s linear 1.45s;
     }
 
     .letter-paper::before {
       content: "";
       position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(142,100,104,.2);
+      inset: 13px;
+      border: 1px solid rgba(164,109,125,.22);
       pointer-events: none;
     }
 
     .letter-paper::after {
       content: "♡";
       position: absolute;
-      top: 20px;
-      right: 28px;
-      font-size: 35px;
+      top: 22px;
+      right: 30px;
+      font-family: 'Playfair Display', serif;
+      font-size: 29px;
       color: #c58b9b;
+      opacity: .78;
+      pointer-events: none;
     }
 
     .letter-date {
-      font-size: 10px;
-      color: #99777b;
-      letter-spacing: 2px;
-      margin-bottom: 35px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 9px;
+      color: #a27d82;
+      letter-spacing: 2.2px;
+      margin-bottom: 32px;
       text-transform: uppercase;
+    }
+
+    .letter-date::after {
+      content: "";
+      height: 1px;
+      width: 58px;
+      background: #d8b9b4;
+      flex: 0 0 58px;
     }
 
     .letter-paper h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 31px;
+      font-size: clamp(27px, 4vw, 34px);
       font-weight: 500;
+      color: #503d48;
       margin-bottom: 25px;
+      line-height: 1.3;
     }
 
     .letter-paper p {
       font-size: 13px;
-      line-height: 2.15;
-      color: #62505a;
+      line-height: 2;
+      color: #66545d;
       margin-bottom: 19px;
+      overflow-wrap: break-word;
     }
 
     .letter-paper .important {
+      position: relative;
+      padding: 7px 0 7px 20px;
+      border-left: 2px solid #c99aa5;
       font-family: 'Playfair Display', serif;
       font-size: 19px;
       font-style: italic;
       color: #a46d7d;
-      line-height: 1.7;
+      line-height: 1.8;
       margin: 27px 0;
     }
 
     .letter-signature {
       margin-top: 35px;
+      padding-top: 19px;
+      border-top: 1px solid rgba(164,109,125,.2);
       font-family: 'Caveat', cursive;
-      font-size: 30px;
+      font-size: 31px;
       color: #a36e7c;
+    }
+
+    /* Open: flap lifts, then the complete note glides upward and settles. */
+    .envelope-stage.envelope-open {
+      min-height: 0;
+      padding-bottom: 0;
+    }
+
+    .envelope-stage.envelope-open .letter-paper {
+      position: relative;
+      top: auto;
+      left: auto;
+      display: block;
+      margin: 0 auto;
+      z-index: 7;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(-42px) scale(1);
+      transition:
+        transform 1.55s cubic-bezier(.18,.82,.22,1),
+        opacity .65s ease,
+        visibility 0s;
+    }
+
+    .envelope-stage.envelope-open .envelope {
+      bottom: 0;
+      transform: translateX(-50%) translateY(18px) scale(.98);
+      opacity: .72;
+      z-index: 3;
+      transition: opacity .85s ease .65s, transform .95s ease;
+    }
+
+    .envelope-stage.envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-stage.envelope-open .envelope-paper-shadow {
+      transform: translateY(-92px);
+    }
+
+    .envelope-stage.envelope-open .envelope-seal {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%,-50%) scale(.55);
+      animation: none;
+    }
+
+    .envelope-stage.envelope-open .envelope-hint {
+      opacity: 0;
+      animation: none;
+    }
+
+    .letter-paper .typing-char {
+      opacity: 0;
+      transition: opacity .075s linear;
+    }
+
+    .letter-paper .typing-char.typed {
+      opacity: 1;
+    }
+
+    .letter-paper .typing-cursor {
+      display: inline-block;
+      width: 1px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -2px;
+      background: #a46d7d;
+      animation: cursorBlink .8s steps(2, start) infinite;
+    }
+
+    @keyframes cursorBlink {
+      to { opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .letter-section { padding: 78px 15px 90px; }
+      .letter-top { margin-bottom: 25px; }
+      .envelope-stage { min-height: 270px; }
+      .envelope { height: 195px; bottom: 25px; }
+      .envelope-paper-shadow { top: 8px; height: 168px; }
+      .envelope-flap { height: 104px; }
+      .envelope-seal { width: 48px; height: 48px; }
+      .letter-paper { padding: 43px 27px; }
+      .letter-paper::before { inset: 9px; }
+      .letter-paper::after { top: 17px; right: 20px; }
+      .letter-date { margin-bottom: 27px; font-size: 8px; letter-spacing: 1.7px; }
+      .letter-paper h3 { font-size: 27px; }
+      .letter-paper p { font-size: 12px; line-height: 1.95; margin-bottom: 17px; }
+      .letter-paper .important { font-size: 17px; }
+      .letter-signature { font-size: 29px; }
+      .envelope-stage.envelope-open .letter-paper { transform: translateY(-32px); }
+      .envelope-stage.envelope-open .envelope { transform: translateX(-50%) translateY(14px) scale(.96); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .letter-top,
+      .envelope,
+      .envelope-flap,
+      .envelope-paper-shadow,
+      .envelope-seal,
+      .letter-paper,
+      .letter-paper .typing-char {
+        animation: none !important;
+        transition: none !important;
+      }
+      .letter-top { opacity: 1 !important; transform: none !important; }
+      .letter-paper .typing-char { opacity: 1 !important; }
+      .envelope-hint { animation: none !important; }
     }
 
     /* FINAL */
@@ -1082,7 +1387,9 @@
       }
 
       .hero {
-        min-height: 78svh;
+        min-height: 100svh;
+        min-height: 100dvh;
+        box-sizing: border-box;
       }
 
       .dec-one {
@@ -1115,7 +1422,11 @@
 
       .letter-paper {
         padding: 48px 27px;
-        transform: none;
+        /* Keep the note hidden inside the envelope until the seal is tapped. */
+        transform: translate(-50%, 155px) scale(.97);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
       }
 
       .letter-paper h3 {
@@ -1241,7 +1552,7 @@
 
         <div class="section-heading">
           <div class="eyebrow">A little space for memories</div>
-          <h2>Some moments deserve<br>to be <em class="pink">remembered.</em></h2>
+          <h2>Some moments of you<br>And also a little glimpse of <em class="pink">us.</em></h2>
           <p>
             Because one day, these ordinary moments<br>
             might become our favourite memories.
@@ -1378,8 +1689,18 @@
 
           <div class="letter-top">
             <div class="eyebrow">Something I wanted to tell you</div>
-            <h2>A letter from me <span class="pink">♡</span></h2>
+            <h2>A little something <span class="pink">♡</span></h2>
           </div>
+
+          <div class="envelope-stage" id="letterEnvelope" aria-label="A sealed envelope containing a personal note">
+            <div class="envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-paper-shadow"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-front"></div>
+              <button class="envelope-seal" id="openLetterButton" type="button" aria-label="Open the letter">♡</button>
+              <div class="envelope-hint">Tap the seal to open</div>
+            </div>
 
           <div class="letter-paper">
 
@@ -1425,8 +1746,8 @@
               But listen, even if things don't go exactly as planned,
               don't be disappointed. If you don't get a chance at
               RAJUK, come to <strong>Milestone Diabari Campus</strong>.
-              And to all our other friends who don't get a chance
-              at RAJUK, you can come there too!
+              And tell all our other friends who don't get into RAJUK to 
+              come to Milestone Diabari Campus as well!
             </p>
 
             <p>
@@ -1471,6 +1792,8 @@
             <div class="letter-signature">
               Always wishing the best for you ♡
             </div>
+
+          </div>
 
           </div>
 
@@ -1632,6 +1955,119 @@
       threshold: 0.12
     });
 
+    // PERSONAL LETTER: prepare the text once, then reveal it after the paper settles.
+    const letterSection = document.querySelector(".letter-section");
+    const envelopeStage = document.getElementById("letterEnvelope");
+    const openLetterButton = document.getElementById("openLetterButton");
+    const letterPaper = document.querySelector(".letter-paper");
+    let letterHasStarted = false;
+    let letterTypingTimer = null;
+
+    function prepareLetterTyping() {
+      if (!letterPaper) return [];
+
+      const textNodes = [];
+      const walker = document.createTreeWalker(
+        letterPaper,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest(".letter-date")) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      const characterElements = [];
+      textNodes.forEach(node => {
+        const fragment = document.createDocumentFragment();
+
+        for (const character of node.nodeValue) {
+          const span = document.createElement("span");
+          span.className = "typing-char";
+          span.textContent = character;
+          fragment.appendChild(span);
+          characterElements.push(span);
+        }
+
+        node.parentNode.replaceChild(fragment, node);
+      });
+
+      return characterElements;
+    }
+
+    function typeLetter(characters) {
+      let index = 0;
+      const cursor = document.createElement("span");
+      cursor.className = "typing-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+
+      const typeNext = () => {
+        if (index >= characters.length) {
+          window.setTimeout(() => cursor.remove(), 1100);
+          return;
+        }
+
+        const current = characters[index];
+        current.classList.add("typed");
+        current.after(cursor);
+        const character = current.textContent;
+        index++;
+
+        let delay = 13;
+        if (/[.!?]/.test(character)) delay = 175;
+        else if (/[,;:]/.test(character)) delay = 105;
+        else if (character === " ") delay = 5;
+
+        letterTypingTimer = window.setTimeout(typeNext, delay);
+      };
+
+      typeNext();
+    }
+
+    function openPersonalLetter() {
+      if (letterHasStarted || !envelopeStage || !letterPaper) return;
+
+      letterHasStarted = true;
+      envelopeStage.classList.add("envelope-open");
+
+      if (openLetterButton) {
+        openLetterButton.disabled = true;
+        openLetterButton.setAttribute("aria-expanded", "true");
+      }
+
+      const characters = prepareLetterTyping();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reducedMotion) {
+        characters.forEach(character => character.classList.add("typed"));
+        return;
+      }
+
+      // Allow the flap to open and the paper to glide fully into place first.
+      window.setTimeout(() => typeLetter(characters), 1550);
+    }
+
+    if (openLetterButton) {
+      openLetterButton.addEventListener("click", openPersonalLetter);
+    }
+
+    const letterRevealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (letterSection) letterSection.classList.add("letter-active");
+          letterRevealObserver.disconnect();
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: "0px 0px -10% 0px"
+    });
+
+    if (letterSection) letterRevealObserver.observe(letterSection);
 
     // PHOTO GALLERY LIGHTBOX
 
